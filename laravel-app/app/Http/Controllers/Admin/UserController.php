@@ -77,6 +77,7 @@ class UserController extends Controller
         User::create([
             'name' => $validated['username'],
             'email' => $validated['email'],
+            'email_verified_at' => now(),
             'password' => $validated['password'],
             'username' => $validated['username'],
             'role' => $validated['role'] ?? 'user',

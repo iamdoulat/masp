@@ -48,6 +48,14 @@ class AuthController extends Controller
             ], 403);
         }
 
+        if (!$user->hasVerifiedEmail()) {
+            RateLimiter::hit($throttleKey, 60);
+            return response()->json([
+                'success' => false,
+                'message' => 'Your email address is not verified. Please click the activation link sent to your email.'
+            ], 403);
+        }
+
         // Device Binding Logic (Applies only to non-admin regular users)
         $deviceId = $request->input('device_id');
         if (!$user->isAdmin()) {

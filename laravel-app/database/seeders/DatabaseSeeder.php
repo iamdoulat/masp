@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
                 'username' => 'Admin',
                 'role' => 'admin',
                 'is_active' => true,
+                'email_verified_at' => now(),
             ]
         );
 

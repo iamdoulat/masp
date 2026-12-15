@@ -52,6 +52,15 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        $authenticatedUser = Auth::user();
+        if ($authenticatedUser && !$authenticatedUser->hasVerifiedEmail()) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Your email address is not verified. Please click the activation link sent to your email.',
+            ]);
+        }
+
         // Device Binding Logic (Applies only to non-admin regular users)
         $deviceId = $this->input('device_id');
         if ($user && $deviceId && !$user->isAdmin()) {

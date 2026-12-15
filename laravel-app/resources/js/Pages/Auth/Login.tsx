@@ -1,9 +1,7 @@
 import InputError from '@/Components/InputError';
 import GuestLayout from '@/Layouts/GuestLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
-import { FormEventHandler, useState } from 'react';
-
-import { useEffect } from 'react';
+import { Head, Link, router, useForm } from '@inertiajs/react';
+import { FormEventHandler, useEffect, useState } from 'react';
 
 export default function Login({
     status,
@@ -19,6 +17,22 @@ export default function Login({
         device_id: '',
     });
     const [showPassword, setShowPassword] = useState(false);
+    const [resendingActivation, setResendingActivation] = useState(false);
+
+    const isUnverifiedError = !!errors.email && errors.email.toLowerCase().includes('not verified');
+
+    const handleResendActivation = () => {
+        if (!data.email || resendingActivation) return;
+        setResendingActivation(true);
+        router.post(
+            route('verification.resend.guest'),
+            { email: data.email },
+            {
+                preserveScroll: true,
+                onFinish: () => setResendingActivation(false),
+            }
+        );
+    };
 
     useEffect(() => {
         let deviceId = localStorage.getItem('masp_device_id');
@@ -68,6 +82,16 @@ export default function Login({
                         placeholder="your@email.com"
                     />
                     <InputError message={errors.email} className="mt-2" />
+                    {isUnverifiedError && (
+                        <button
+                            type="button"
+                            onClick={handleResendActivation}
+                            disabled={resendingActivation}
+                            className="mt-2 text-xs font-semibold text-cyan-300 hover:text-cyan-200 underline disabled:opacity-50"
+                        >
+                            {resendingActivation ? 'Sending activation link...' : 'Resend activation email'}
+                        </button>
+                    )}
                 </div>
 
                 <div>
