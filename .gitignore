@@ -1,36 +1,35 @@
-# dependencies
-node_modules/
-/.pnp
-.pnp.*
-.yarn/*
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
+# Local backups & sensitive files
+files_ignore/
+.env
+.env.*
+!.env.example
+*.sql
+*.sqlite
 *.log
-/tmp/
-/uploads/
+*.pem
+*.phar
 
-# env files
-.env*
+# Dependencies & build outputs
+node_modules/
+vendor/
+laravel-app/bootstrap/ssr/
+laravel-app/bootstrap/cache/*.php
+!laravel-app/bootstrap/cache/.gitignore
+laravel-app/public/build/
+laravel-app/public/hot
+laravel-app/public/storage
 
-# vercel
-.vercel
+# Runtime uploads & user data
+laravel-app/storage/app/public/avatars/
+laravel-app/storage/app/public/extensions/
+laravel-app/storage/app/public/settings/
+laravel-app/public/uploads/
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# non-build folders (ignored for frontend repo)
-database/
-extension/
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/

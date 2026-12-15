@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MASM Extension</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="popup-container">
+    <!-- Login View -->
+    <div id="login-view" class="view">
+      <div class="popup-header">
+        <div class="header-left">
+          <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+            <defs>
+              <linearGradient id="masm-ext-grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4F46E5" />
+                <stop offset="52%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#masm-ext-grad)" />
+            <path d="M16 44V21.5C16 20.1193 17.1193 19 18.5 19H21.2C22.25 19 23.22 19.56 23.75 20.47L32 34.5L40.25 20.47C40.78 19.56 41.75 19 42.8 19H45.5C46.8807 19 48 20.1193 48 21.5V44" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="32" cy="45" r="3.5" fill="#67E8F9" />
+          </svg>
+          <span class="logo-text">MASM</span>
+        </div>
+        <span class="version-pill">v1.1</span>
+      </div>
+      <p class="subtitle">Sign in to manage encrypted sessions</p>
+
+      <div id="login-error" class="error-msg" style="display: none;"></div>
+
+      <input type="email" id="login-email" class="input-field" placeholder="Email" autocomplete="username" />
+      <input type="password" id="login-password" class="input-field" placeholder="Password" autocomplete="current-password" />
+      <button id="login-btn" class="btn-primary">Sign In</button>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" class="view" style="display: none;">
+      <div class="popup-header">
+        <div class="header-left">
+          <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
+            <defs>
+              <linearGradient id="masm-ext-grad-2" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4F46E5" />
+                <stop offset="52%" stop-color="#7C3AED" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#masm-ext-grad-2)" />
+            <path d="M16 44V21.5C16 20.1193 17.1193 19 18.5 19H21.2C22.25 19 23.22 19.56 23.75 20.47L32 34.5L40.25 20.47C40.78 19.56 41.75 19 42.8 19H45.5C46.8807 19 48 20.1193 48 21.5V44" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="32" cy="45" r="3.5" fill="#67E8F9" />
+          </svg>
+          <span class="logo-text">MASM</span>
+        </div>
+        <button id="logout-btn" class="btn-icon" title="Logout">Logout</button>
+      </div>
+
+      <div class="user-bar">
+        <span id="user-name">User</span>
+        <span id="session-count" class="badge">0 active</span>
+      </div>
+
+      <div class="section-title">Quick Connect</div>
+      <div id="services-list" class="services-list">
+        <div class="loading-text">Loading services...</div>
+      </div>
+
+      <div class="section-title">Active Sessions</div>
+      <div id="sessions-list" class="sessions-list">
+        <div class="empty-text">No active sessions</div>
+      </div>
+
+      <div class="footer-link">
+        <a href="http://localhost:8001/dashboard" target="_blank" rel="noopener noreferrer" id="dashboard-link">Open Dashboard →</a>
+      </div>
+    </div>
+
+    <!-- Status overlay -->
+    <div id="status-overlay" class="overlay" style="display: none;">
+      <div class="spinner"></div>
+      <span id="status-text">Connecting...</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
