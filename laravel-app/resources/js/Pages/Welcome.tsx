@@ -4,6 +4,7 @@ import { FormEventHandler, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import BrandLogo from '@/Components/BrandLogo';
 import InputError from '@/Components/InputError';
+import { useTheme } from '@/hooks/useTheme';
 
 interface LandingService {
     id: number;
@@ -218,7 +219,7 @@ export default function Welcome({
     const globalSettings = (props as any).global_settings || {};
     const appName = globalSettings.app_name || 'MASM';
 
-    const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+    const { theme, toggleTheme } = useTheme();
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [selectedDemoIdx, setSelectedDemoIdx] = useState(0);
     const [activeSlide, setActiveSlide] = useState(0);
@@ -239,12 +240,6 @@ export default function Welcome({
     const newsletterForm = useForm({
         email: '',
     });
-
-    useEffect(() => {
-        const savedTheme = (localStorage.getItem('theme') as 'dark' | 'light') || 'dark';
-        setTheme(savedTheme);
-        document.documentElement.classList.toggle('dark', savedTheme === 'dark');
-    }, []);
 
     const totalSlides = 4;
 
@@ -292,13 +287,6 @@ export default function Welcome({
     const leadBoundary = currentSlogan.lead.length + 1;
     const typedLead = currentFullText.slice(0, Math.min(typedCount, leadBoundary));
     const typedHighlight = typedCount > leadBoundary ? currentFullText.slice(leadBoundary, typedCount) : '';
-
-    const toggleTheme = () => {
-        const nextTheme = theme === 'dark' ? 'light' : 'dark';
-        setTheme(nextTheme);
-        localStorage.setItem('theme', nextTheme);
-        document.documentElement.classList.toggle('dark', nextTheme === 'dark');
-    };
 
     const handleContactSubmit: FormEventHandler = (e) => {
         e.preventDefault();

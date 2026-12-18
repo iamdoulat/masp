@@ -4,7 +4,7 @@ import DeleteUserForm from './Partials/DeleteUserForm';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm';
 import { Head, router, usePage } from '@inertiajs/react';
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, ReactElement, useState } from 'react';
 import toast from 'react-hot-toast';
 
 export default function Edit({
@@ -15,7 +15,6 @@ export default function Edit({
     status?: string;
 }) {
     const user = usePage().props.auth.user as any;
-    const Layout = user?.role === 'admin' ? AdminLayout : UserLayout;
     const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
     const handleQuickAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -51,7 +50,7 @@ export default function Edit({
     };
 
     return (
-        <Layout>
+        <>
             <Head title="Profile" />
 
             <div className="py-6 sm:py-10">
@@ -150,6 +149,11 @@ export default function Edit({
                     </div>
                 </div>
             </div>
-        </Layout>
+        </>
     );
 }
+
+Edit.layout = (page: ReactElement<any>) => {
+    const user = page.props?.auth?.user;
+    return user?.role === 'admin' ? <AdminLayout>{page}</AdminLayout> : <UserLayout>{page}</UserLayout>;
+};

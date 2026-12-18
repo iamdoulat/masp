@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { ReactNode, useState, useEffect, useCallback } from 'react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm, router } from '@inertiajs/react';
 import { toast } from 'react-hot-toast';
@@ -115,7 +115,7 @@ export default function Contacts({ contacts, filters, contactLists }: Props) {
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Contacts List" />
 
             <div className="max-w-7xl mx-auto space-y-8 pb-10">
@@ -410,6 +410,8 @@ export default function Contacts({ contacts, filters, contactLists }: Props) {
                     </div>
                 )}
             </div>
-        </AdminLayout>
+        </>
     );
 }
+
+Contacts.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

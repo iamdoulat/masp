@@ -4,6 +4,7 @@ import NavLink from '@/Components/NavLink';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
 import { Link, usePage } from '@inertiajs/react';
 import { PropsWithChildren, ReactNode, useState, useEffect } from 'react';
+import { useTheme } from '@/hooks/useTheme';
 
 export default function Authenticated({
     header,
@@ -21,7 +22,7 @@ export default function Authenticated({
     });
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] = useState(false);
-    const [theme, setTheme] = useState('dark');
+    const { theme, toggleTheme } = useTheme();
 
     // Real-time branding listener
     useEffect(() => {
@@ -53,27 +54,6 @@ export default function Authenticated({
             link.href = appBranding.favicon.startsWith('blob:') ? appBranding.favicon : `/${appBranding.favicon}`;
         }
     }, [appBranding]);
-
-    useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        setTheme(savedTheme);
-        if (savedTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    }, []);
-
-    const toggleTheme = () => {
-        const newTheme = theme === 'dark' ? 'light' : 'dark';
-        setTheme(newTheme);
-        localStorage.setItem('theme', newTheme);
-        if (newTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    };
 
     return (
         <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
@@ -109,7 +89,9 @@ export default function Authenticated({
                             {/* Theme Toggle */}
                             <div className="flex items-center gap-3">
                                 <button
+                                    type="button"
                                     onClick={toggleTheme}
+                                    aria-label="Toggle color theme"
                                     className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none ${theme === 'dark' ? 'bg-indigo-600' : 'bg-gray-200'}`}
                                 >
                                     <span className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200 ${theme === 'dark' ? 'translate-x-6' : 'translate-x-1'}`} />

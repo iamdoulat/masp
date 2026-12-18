@@ -1,6 +1,6 @@
 import UserLayout from '@/Layouts/UserLayout';
 import { Head, useForm, router, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 
@@ -68,7 +68,7 @@ export default function Subscriptions({ plans, currentSubscription }: { plans: P
     };
 
     return (
-        <UserLayout>
+        <>
             <Head title="Subscriptions" />
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
@@ -241,6 +241,8 @@ export default function Subscriptions({ plans, currentSubscription }: { plans: P
                     </div>
                 </div>
             </Modal>
-        </UserLayout>
+        </>
     );
 }
+
+Subscriptions.layout = (page: ReactNode) => <UserLayout>{page}</UserLayout>;

@@ -1,6 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm, router } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 import Dropdown from '@/Components/Dropdown';
@@ -121,7 +121,7 @@ export default function Accounts({ accounts, services, filters }: {
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Accounts" />
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
@@ -404,6 +404,8 @@ export default function Accounts({ accounts, services, filters }: {
                 </div>
             </Modal>
 
-        </AdminLayout>
+        </>
     );
 }
+
+Accounts.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

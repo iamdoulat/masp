@@ -22,6 +22,18 @@
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800|figtree:400,500,600&display=swap" rel="stylesheet" />
 
+        <!-- Theme Pre-paint Initialization -->
+        <script>
+            (function () {
+                try {
+                    var theme = localStorage.getItem('theme') || 'dark';
+                    document.documentElement.classList.toggle('dark', theme === 'dark');
+                } catch (e) {
+                    document.documentElement.classList.add('dark');
+                }
+            })();
+        </script>
+
         <!-- Scripts -->
         @routes
         @viteReactRefresh

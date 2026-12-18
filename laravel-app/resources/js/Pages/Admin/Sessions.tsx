@@ -1,6 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, router } from '@inertiajs/react';
-import { useState, useEffect } from 'react';
+import { ReactNode, useState, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 import Dropdown from '@/Components/Dropdown';
@@ -49,7 +49,7 @@ export default function Sessions({ sessions, filters }: { sessions: PaginatedSes
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Sessions" />
             <div className="space-y-6">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -282,6 +282,8 @@ export default function Sessions({ sessions, filters }: { sessions: PaginatedSes
                     </div>
                 </div>
             </Modal>
-        </AdminLayout>
+        </>
     );
 }
+
+Sessions.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

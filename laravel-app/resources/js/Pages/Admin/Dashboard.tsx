@@ -1,5 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, Link } from '@inertiajs/react';
+import { ReactNode } from 'react';
 import {
     BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
     PieChart, Pie, Cell, AreaChart, Area,
@@ -72,7 +73,7 @@ export default function Dashboard({
     const maxPopular = popularServices?.length ? Math.max(...popularServices.map(s => s.value)) : 1;
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Admin Dashboard" />
             <div className="space-y-6">
                 {/* Header */}
@@ -353,6 +354,8 @@ export default function Dashboard({
                     </div>
                 </div>
             </div>
-        </AdminLayout>
+        </>
     );
 }
+
+Dashboard.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

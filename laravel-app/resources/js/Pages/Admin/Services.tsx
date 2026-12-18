@@ -1,6 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm, router } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 
@@ -102,7 +102,7 @@ export default function Services({ services, filters }: { services: any, filters
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Services" />
             <div className="space-y-6">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -353,6 +353,8 @@ export default function Services({ services, filters }: { services: any, filters
                         </form>
                     </div>
             </Modal>
-        </AdminLayout>
+        </>
     );
 }
+
+Services.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

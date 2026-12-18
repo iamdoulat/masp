@@ -2,6 +2,7 @@ import { PropsWithChildren, useState, useEffect, Fragment } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { Menu, Transition } from '@headlessui/react';
 import { BrandMark } from '@/Components/BrandLogo';
+import { useTheme } from '@/hooks/useTheme';
 
 const navItems = [
     { name: 'Dashboard', href: '/dashboard', icon: '📊' },
@@ -16,17 +17,9 @@ export default function UserLayout({ children }: PropsWithChildren) {
     const globalSettings = (props as any).global_settings || {};
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-    const [theme, setTheme] = useState('dark');
+    const { theme, toggleTheme } = useTheme();
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        setTheme(savedTheme);
-        if (savedTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-
         // Auto-cleanup on tab/browser close
         const handleUnload = () => {
             window.postMessage({ type: 'MASP_DISCONNECT_ALL' }, window.location.origin);
@@ -34,17 +27,6 @@ export default function UserLayout({ children }: PropsWithChildren) {
         window.addEventListener('beforeunload', handleUnload);
         return () => window.removeEventListener('beforeunload', handleUnload);
     }, []);
-
-    const toggleTheme = () => {
-        const newTheme = theme === 'dark' ? 'light' : 'dark';
-        setTheme(newTheme);
-        localStorage.setItem('theme', newTheme);
-        if (newTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    };
 
     const isImpersonating = (props as any).auth?.is_impersonating;
     const impersonator = (props as any).auth?.impersonator;
@@ -168,7 +150,9 @@ export default function UserLayout({ children }: PropsWithChildren) {
                                 </svg>
                             </span>
                             <button
+                                type="button"
                                 onClick={toggleTheme}
+                                aria-label="Toggle color theme"
                                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 ${theme === 'dark' ? 'bg-indigo-600' : 'bg-gray-200'}`}
                             >
                                 <span

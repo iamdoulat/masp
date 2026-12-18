@@ -1,6 +1,7 @@
+import { Head } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
-import { Head, useForm, router } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { useForm, router } from '@inertiajs/react';
+import { FormEvent, ReactNode, useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 
@@ -35,7 +36,7 @@ export default function Extension({ extensions }: { extensions: ExtItem[] }) {
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Extensions" />
             <div className="space-y-6">
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Extensions</h1>
@@ -104,6 +105,8 @@ export default function Extension({ extensions }: { extensions: ExtItem[] }) {
                     </div>
                 </div>
             </Modal>
-        </AdminLayout>
+        </>
     );
 }
+
+Extension.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

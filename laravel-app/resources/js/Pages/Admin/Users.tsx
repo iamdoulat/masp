@@ -1,6 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm, router, usePage } from '@inertiajs/react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 import Dropdown from '@/Components/Dropdown';
@@ -95,7 +95,7 @@ export default function Users({ users, filters }: { users: PaginatedUsers; filte
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Users" />
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
@@ -448,6 +448,8 @@ export default function Users({ users, filters }: { users: PaginatedUsers; filte
                     </div>
                 </div>
             </Modal>
-        </AdminLayout>
+        </>
     );
 }
+
+Users.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

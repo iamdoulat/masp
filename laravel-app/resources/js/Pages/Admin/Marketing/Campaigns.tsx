@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { ReactNode, useState, useRef, useEffect } from 'react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, useForm, Link, router } from '@inertiajs/react';
 import { toast } from 'react-hot-toast';
@@ -109,7 +109,7 @@ export default function Campaigns({ campaigns, stats, contactLists }: Props) {
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Marketing Campaigns" />
 
             <div className="max-w-7xl mx-auto space-y-6 pb-12">
@@ -466,9 +466,11 @@ export default function Campaigns({ campaigns, stats, contactLists }: Props) {
                     </div>
                 </div>
             )}
-        </AdminLayout>
+        </>
     );
 }
+
+Campaigns.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;
 
 <style dangerouslySetInnerHTML={{ __html: `
     .custom-scrollbar::-webkit-scrollbar {

@@ -1,11 +1,12 @@
 import UserLayout from '@/Layouts/UserLayout';
 import { Head } from '@inertiajs/react';
+import { ReactNode } from 'react';
 
 interface Ext { version: string; description: string; created_at: string; }
 
 export default function Extension({ extension }: { extension: Ext | null }) {
     return (
-        <UserLayout>
+        <>
             <Head title="Browser Extension" />
             <div className="space-y-6 max-w-4xl">
                 <div>
@@ -91,6 +92,8 @@ export default function Extension({ extension }: { extension: Ext | null }) {
                     </div>
                 </div>
             </div>
-        </UserLayout>
+        </>
     );
 }
+
+Extension.layout = (page: ReactNode) => <UserLayout>{page}</UserLayout>;

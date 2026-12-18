@@ -1,7 +1,7 @@
 import UserLayout from '@/Layouts/UserLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import axios from 'axios';
-import { useState, useEffect, useMemo } from 'react';
+import { ReactNode, useState, useEffect, useMemo } from 'react';
 import toast from 'react-hot-toast';
 import Modal from '@/Components/Modal';
 
@@ -258,7 +258,7 @@ export default function Dashboard({
     };
 
     return (
-        <UserLayout>
+        <>
             <Head title="Dashboard" />
             <div className="space-y-6 pb-12">
                 {/* Header */}
@@ -722,6 +722,8 @@ export default function Dashboard({
                     </div>
                 </div>
             </Modal>
-        </UserLayout>
+        </>
     );
 }
+
+Dashboard.layout = (page: ReactNode) => <UserLayout>{page}</UserLayout>;

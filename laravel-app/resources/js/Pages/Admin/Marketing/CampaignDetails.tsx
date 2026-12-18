@@ -1,5 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, router } from '@inertiajs/react';
+import { ReactNode } from 'react';
 import { toast } from 'react-hot-toast';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 
@@ -58,7 +59,7 @@ export default function CampaignDetails({ campaign, dailyStats, statusStats }: P
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title={`Campaign: ${campaign.name}`} />
 
             <div className="max-w-7xl mx-auto space-y-6 pb-12">
@@ -238,6 +239,8 @@ export default function CampaignDetails({ campaign, dailyStats, statusStats }: P
                     </div>
                 </div>
             </div>
-        </AdminLayout>
+        </>
     );
 }
+
+CampaignDetails.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;

@@ -1,6 +1,6 @@
 import AdminLayout from '@/Layouts/AdminLayout';
 import { Head, router } from '@inertiajs/react';
-import { FormEvent, useState, useRef } from 'react';
+import { FormEvent, ReactNode, useState, useRef } from 'react';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 
@@ -513,7 +513,7 @@ export default function Settings({ settings }: { settings: SettingItem[] }) {
     };
 
     return (
-        <AdminLayout>
+        <>
             <Head title="Settings" />
             <form onSubmit={saveSettings} className="space-y-6">
                 <div className="flex items-center justify-between">
@@ -1132,6 +1132,8 @@ export default function Settings({ settings }: { settings: SettingItem[] }) {
                     </div>
                 )}
             </form>
-        </AdminLayout>
+        </>
     );
 }
+
+Settings.layout = (page: ReactNode) => <AdminLayout>{page}</AdminLayout>;
